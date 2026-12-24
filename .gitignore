@@ -10,3 +10,4 @@ guestlist*.md
 guestlist*.csv
 guestlist*.json
 .env*
+keepsake-private
