@@ -1,3 +1,6 @@
+'use client';
+
+import { usePhotoViewer } from './PhotoViewer';
 import styles from './keepsake.module.css';
 
 const embedFor = (url: string): string | null => {
@@ -21,14 +24,15 @@ const directVideo = (url: string) => {
   return link.toString();
 };
 
-const Film = ({ url }: { url: string }) => {
+const Film = ({ url, cover }: { url: string; cover: string }) => {
+  const { srcFor } = usePhotoViewer();
   const embed = embedFor(url);
   return (
     <div className={styles.film}>
       {embed ? (
         <iframe src={embed} title="Film of the ceremony" allow="fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
       ) : (
-        <video src={directVideo(url)} controls playsInline preload="metadata" />
+        <video src={directVideo(url)} poster={srcFor(cover, 'full')} controls playsInline preload="none" />
       )}
     </div>
   );

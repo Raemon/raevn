@@ -45,7 +45,7 @@ const CeremonySection = ({ ceremony }: { ceremony: Ceremony }) => {
 
       {film && (
         <section id={`${id}-film`} className={styles.filmSection}>
-          <Film url={film.url} />
+          <Film url={film.url} cover={film.cover} />
         </section>
       )}
 

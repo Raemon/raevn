@@ -15,7 +15,7 @@ export type Ceremony = {
   place: string;
   lede: string;
   hero: PhotoId;
-  film: { url: string } | null;
+  film: { url: string; cover: PhotoId } | null;
   mosaic: MosaicRow[];
   speechPhoto: PhotoId;
   speeches: SpeechPart[];
