@@ -5,6 +5,7 @@
   --elizabeth: #9fbcf2;
   --dusk: #13131f;
   --oak: #17130a;
+  --foil: #e7bd74;
   --gap: 6px;
   background: #000;
   color: var(--ink);
@@ -78,11 +79,16 @@
   text-underline-offset: 0.3em;
   text-decoration-thickness: 1px;
 }
-.heroRibbons {
+/* A picture 46 by 8.5 ribbon-widths, with the knot just right of its middle */
+.heroKnot {
+  --ribbon: clamp(40px, min(4.3vw, 6.9vh), 74px);
   position: absolute;
-  left: 0;
-  width: 100%;
-  bottom: clamp(7rem, 17vh, 11rem);
+  left: 50%;
+  bottom: clamp(5rem, 14.5vh, 9rem);
+  width: calc(var(--ribbon) * 46);
+  height: calc(var(--ribbon) * 8.5);
+  max-width: none;
+  transform: translateX(calc(-50% - var(--ribbon) * 0.85));
   pointer-events: none;
 }
 .heroTitle {
@@ -98,6 +104,135 @@
   font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 1;
   pointer-events: none;
+}
+
+/* Contents */
+.bookmark,
+.bookmarkTucked {
+  --ribbon: 48px;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: clamp(0.75rem, 2.6vw, 2.5rem);
+  width: calc(var(--ribbon) * 1.5);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 9px rgb(0 0 0 / 0.45));
+  transition: transform 260ms ease;
+}
+.bookmark img,
+.bookmarkTucked img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bookmark:hover,
+.bookmarkTucked:hover,
+.page .bookmarkTucked:focus-visible {
+  transform: translateY(0);
+}
+.contents {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(90deg, var(--dusk) 50%, var(--oak) 50%);
+  color: var(--ink);
+}
+.contents[open] {
+  animation: viewer-in 180ms ease-out;
+}
+.contentsPages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100%;
+}
+.contentsPages nav {
+  padding: clamp(4rem, 11vh, 7rem) clamp(2rem, 7vw, 7rem) 3rem;
+}
+.contentsPages h2 {
+  margin: 0 0 1.6rem;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  line-height: 1.1;
+}
+.contentsPages ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contentsPages li {
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+.contentsPages li a {
+  display: inline-block;
+  padding: 0.28rem 0;
+}
+.contentsPages li li {
+  font-size: 1.22rem;
+}
+.contentsPages li ul {
+  margin: 0.1rem 0 0.7rem;
+  padding-left: 1.4rem;
+}
+.contentsPages li li a {
+  padding: 0.24rem 0;
+}
+.contentsPages a {
+  position: relative;
+  text-decoration: none;
+}
+.contentsPages a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.contentsPages a[aria-current] {
+  color: var(--foil);
+}
+.contentsPages a[aria-current]::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 0.5em);
+  top: 50%;
+  width: 0.72em;
+  height: 0.72em;
+  transform: translateY(-50%) rotate(-9deg);
+  background: linear-gradient(140deg, #ffe7b0, #d6a24e 60%, #b9812f);
+  clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 91%, 50% 70%, 21% 91%, 31% 57%, 2% 35%, 38% 35%);
+}
+.byRay,
+.byElizabeth {
+  margin-left: 0.6em;
+  font-style: italic;
+}
+.byRay {
+  color: var(--ray);
+}
+.byElizabeth {
+  color: var(--elizabeth);
+}
+.contentsClose {
+  position: fixed;
+  z-index: 1;
+  top: 1.2rem;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
 }
 
 /* Ceremonies */
@@ -233,32 +368,37 @@
   line-height: 1.1;
 }
 .speechPhoto {
+  position: relative;
+  z-index: 1;
   max-width: 1100px;
   margin: 0 auto;
 }
 .speechPhoto .photo {
   height: auto;
 }
-.braid,
-.braidTied {
+.besideRibbon,
+.afterRibbon {
+  --ribbon: 52px;
   position: relative;
-  max-width: 47rem;
+  max-width: 49rem;
   margin: 0 auto;
-  padding: clamp(3.5rem, 8vw, 5.5rem) clamp(2.1rem, 8vw, 5.6rem) 4rem;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 1.5rem 0 calc(var(--ribbon) * 2.6 + 3rem);
 }
-.braidTied {
-  padding-bottom: 17rem;
+.besideRibbon {
+  padding-bottom: 5.5rem;
 }
-.ribbons {
+.hangingRibbon {
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 0;
   pointer-events: none;
 }
-.braid .ribbons {
-  mask-image: linear-gradient(transparent, #000 5rem, #000 calc(100% - 5rem), transparent);
+.hangingRibbon img {
+  position: absolute;
+  max-width: none;
 }
 .turn {
   position: relative;
+  scroll-margin-top: 16vh;
 }
 .turn + .turn {
   margin-top: 10.75rem;
@@ -300,10 +440,8 @@
   height: auto;
 }
 .promise {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 0 1.75rem 1.5rem;
-  text-align: center;
+  padding-top: 7rem;
+  scroll-margin-top: 4vh;
 }
 .promise p {
   margin: 0 0 1.2rem;
@@ -312,10 +450,9 @@
 }
 .promise blockquote {
   margin: 0;
-  font-size: clamp(1.55rem, 2.9vw, 2.05rem);
+  font-size: clamp(1.6rem, 3.1vw, 2.2rem);
   line-height: 1.36;
   font-weight: 500;
-  text-wrap: balance;
 }
 
 /* Crossword, after the wooden board it was played on */
@@ -618,8 +755,9 @@
   .heroHalf:nth-child(2) img {
     object-position: 60% 30%;
   }
-  .heroRibbons {
-    bottom: calc(50% - 110px);
+  .heroKnot {
+    --ribbon: 38px;
+    bottom: calc(50% - 60px);
   }
   .heroHalf .heroDate {
     font-size: 1.1rem;
@@ -647,8 +785,37 @@
   .turn + .turn {
     margin-top: 8rem;
   }
-  .braidTied {
-    padding-bottom: 12rem;
+  .besideRibbon,
+  .afterRibbon {
+    --ribbon: 27px;
+    padding-left: calc(var(--ribbon) * 2.6 + 0.25rem);
+    padding-right: 1.25rem;
+  }
+  .hangingRibbon {
+    left: -9px;
+  }
+  .contents {
+    background: var(--oak);
+  }
+  .contentsPages {
+    grid-template-columns: 1fr;
+  }
+  .contentsPages nav:first-child {
+    background: var(--dusk);
+  }
+  .contentsPages nav {
+    padding: 4.5rem 1.75rem 1.5rem;
+  }
+  .contentsPages nav + nav {
+    padding: 2.5rem 1.75rem 4rem;
+  }
+  .bookmark,
+  .bookmarkTucked {
+    --ribbon: 38px;
+    right: 0.35rem;
+  }
+  .bookmarkTucked {
+    transform: translateY(-105%);
   }
   .crosswordPhotos {
     flex-direction: column;
@@ -660,6 +827,16 @@
   .moreClues dl {
     grid-template-columns: 1fr;
     columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookmark,
+  .bookmarkTucked {
+    transition: none;
+  }
+  .contents[open] {
+    animation: none;
   }
 }
 

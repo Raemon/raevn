@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { openKeepsake } from '@/lib/sealedKeepsake';
 import { cormorant, playfair } from '../../handfasting-simple/save-the-date/handfastingInvitationTypography';
+import Contents from '../Contents';
 import CrosswordBoard from '../CrosswordBoard';
 import Film from '../Film';
 import Hero from '../Hero';
@@ -8,6 +9,7 @@ import Photo from '../Photo';
 import PhotoMosaic from '../PhotoMosaic';
 import PhotoViewer from '../PhotoViewer';
 import Speeches from '../Speeches';
+import { contentsOf } from '../keepsakeContents';
 import type { Ceremony } from '../keepsakeTypes';
 import styles from '../keepsake.module.css';
 
@@ -19,16 +21,8 @@ export const metadata = {
   robots: { index: false, follow: false, nocache: true, noimageindex: true },
 };
 
-const contentsOf = ({ film, crosswordPhotos }: Ceremony) =>
-  [
-    film && { anchor: 'film', label: 'The film' },
-    { anchor: 'photos', label: 'Photos' },
-    { anchor: 'words', label: 'What we said' },
-    crosswordPhotos && { anchor: 'crossword', label: 'The crossword' },
-  ].filter((entry) => !!entry);
-
 const CeremonySection = ({ ceremony }: { ceremony: Ceremony }) => {
-  const { id, date, lede, film, mosaic, speechPhoto, speeches, crosswordPhotos } = ceremony;
+  const { id, date, lede, film, mosaic, speechPhoto, crosswordPhotos } = ceremony;
   return (
     <article id={id} className={styles.ceremony}>
       <div className={styles.opening}>
@@ -36,7 +30,7 @@ const CeremonySection = ({ ceremony }: { ceremony: Ceremony }) => {
         <p>{lede}</p>
         <nav aria-label={date}>
           {contentsOf(ceremony).map(({ anchor, label }) => (
-            <a key={anchor} href={`#${id}-${anchor}`}>
+            <a key={anchor} href={`#${anchor}`}>
               {label}
             </a>
           ))}
@@ -58,7 +52,7 @@ const CeremonySection = ({ ceremony }: { ceremony: Ceremony }) => {
         <div className={styles.speechPhoto}>
           <Photo id={speechPhoto} sizes="(max-width: 1100px) 100vw, 1100px" />
         </div>
-        <Speeches parts={speeches} tiedAfter={0} />
+        <Speeches ceremony={ceremony} />
       </section>
 
       {crosswordPhotos && (
@@ -88,6 +82,7 @@ export default async function KeepsakePage({ params }: { params: Promise<{ key: 
   return (
     <PhotoViewer urlKey={key} photos={photos}>
       <main className={`${cormorant.className} ${styles.page}`}>
+        <Contents ceremonies={ceremonies} />
         <Hero ceremonies={ceremonies} />
         {ceremonies.map((ceremony) => (
           <CeremonySection key={ceremony.id} ceremony={ceremony} />

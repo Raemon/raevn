@@ -6,7 +6,7 @@ export type MosaicRow = (PhotoId | PhotoId[])[];
 
 export type Speaker = 'ray' | 'elizabeth';
 export type SpeechBlock = { text: string } | { photos: PhotoId[] } | { pause: true };
-export type SpeechTurn = { speaker: Speaker; blocks: SpeechBlock[] };
+export type SpeechTurn = { speaker: Speaker; title: string | null; blocks: SpeechBlock[] };
 export type SpeechPart = { turns: SpeechTurn[]; knot: { lead: string; promise: string } | null };
 
 export type Ceremony = {
